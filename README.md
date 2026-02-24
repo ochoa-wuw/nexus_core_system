@@ -7,11 +7,11 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20Linux%20|%20macOS-lightgrey)
 
 ---
-
+<img width="640" height="284" alt="nexus_core" src="https://github.com/user-attachments/assets/d6fb9ada-fa83-4879-b286-cb4fc373de32" />
+                                                                                                                                                                                                                                                 
 ## 🎭 *"Don't trust backups. Trust Nexus Core."*
 
 **NEXUS CORE** é um sistema de criptografia de arquivos com interface de terminal retrô, inspirado nos mainframes corporativos dos anos 80/90. Cada sessão é uma experiência imersiva que combina segurança real com estética cyberpunk.
-
 
 ---
 
