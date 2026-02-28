@@ -4,7 +4,7 @@
 ---
 "The Company Owns Your Data. Forever."
 
-![Static Badge](https://img.shields.io/badge/version-1.8.7-brightgreen)
+![Static Badge](https://img.shields.io/badge/version-1.9.9-brightgreen)
 ![Static Badge](https://img.shields.io/badge/python-3.6%2B-blue)
 ![Static Badge](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20Linux%20|%20macOS-lightgrey)
@@ -15,53 +15,60 @@
 ---
 ## 🎭 *"Don't trust backups. Trust Nexus Core."*
 
-**NEXUS CORE** não é apenas um sistema de criptografia.  
-É um terminal corporativo distópico que transforma o gerenciamento de arquivos em uma experiência imersiva.
+**NEXUS CORE** is not just an encryption system.  
+It's a dystopian corporate terminal that transforms file management into an immersive experience.
 
-Inspirado nos mainframes dos anos 80/90 e na estética cyberpunk, cada sessão simula um ambiente de alta segurança da fictícia Nexus Core Company.
+Inspired by 80s/90s mainframes and cyberpunk aesthetics, each session simulates a high-security environment of the fictional Nexus Core Company.
 
-Seus arquivos não são apenas protegidos — eles são ativos da Company.  
-E a Company nunca dorme.
-
----
-
-# ✨ CARACTERÍSTICAS
-
-| Categoria | Descrição |
-|-----------|-----------|
-| 🔐 **Criptografia** | AES-128 via Fernet + PBKDF2 (200.000 iterações) |
-| 📂 **Compartimentos** | `critical/` (criptografado) e `public/` (geral) |
-| 🤖 **Imersão Total** | Efeitos glitch, loading dramático, MOTD temático e logs corporativos |
-| 🛡️ **Lockdown Automático** | Criptografa tudo ao sair ou após 5 minutos de inatividade |
-| 📦 **Backup de Emergência** | Gera arquivos `.zip.nc` criptografados em `.backup/` |
-| 📥 **Processamento Inteligente** | Organiza `incoming/` por tipo: docs, assets, data, misc |
-| 📊 **Logs Integrados** | Auditoria completa em `config/system.log` |
+Your files aren't just protected — they're Company assets.  
+And the Company never sleeps.
 
 ---
 
-# 🚀 Instalação
+# ✨ FEATURES
 
-## 📦 Baixe a versão mais recente (Recomendado)
+| Category | Description |
+|----------|-------------|
+| 🔐 **Encryption** | AES-128 via Fernet + PBKDF2-HMAC-SHA256 (600,000 iterations) |
+| 📂 **Compartments** | `critical/` (encrypted) and `public/` (general) |
+| 🤖 **Total Immersion** | Glitch effects, dramatic loading, themed MOTD and corporate logs |
+| 🛡️ **Automatic Lockdown** | Encrypts everything on exit or after 5 minutes of inactivity |
+| 🚫 **Lockout System** | Progressive blocking after 3 failed attempts (5-25 minutes) |
+| 📦 **Emergency Backup** | Creates encrypted `.zip.nc` files in `.backup/` |
+| 📥 **Smart Processing** | Organizes `incoming/` by type: docs, assets, data, misc, library |
+| 🎮 **Container Support** | Opens ZIP games/projects directly in workspace |
+| 📊 **Integrated Logs** | Complete auditing with automatic rotation in `config/system.log` |
+| 🔒 **RAM Password Wipe** | Secure memory cleanup after use |
 
-Acesse a página oficial de releases:
+---
+
+# 🚀 Installation
+
+## 📦 Download the Latest Release (Recommended)
+
+Access the official releases page:
 
 👉 https://github.com/ochoa-wuw/nexus_core_system/releases/latest
 
-Ou baixe diretamente o arquivo ZIP da versão mais recente:
+Or download the ZIP file directly:
 
 👉 https://github.com/ochoa-wuw/nexus_core_system/releases/latest/download/nexus_core_system.zip
 
-Após baixar:
+## 📦 Installation
 
-1. Extraia o arquivo `.zip`
-2. Abra a pasta do projeto
-3. Instale a dependência:
+After downloading:
+
+1. Extract the `.zip` file  
+2. Open the project folder  
+3. Install the dependency:
 
 ```bash
 pip install cryptography
 ```
 
-4. Execute o sistema:
+---
+
+## ▶️ Run
 
 ```bash
 python main.py
@@ -69,9 +76,9 @@ python main.py
 
 ---
 
-## 🧪 Método Alternativo (Para Desenvolvedores)
+## 🧪 Alternative Method (For Developers)
 
-Clone o repositório completo:
+Clone the full repository:
 
 ```bash
 git clone https://github.com/ochoa-wuw/nexus_core_system.git
@@ -80,134 +87,231 @@ cd nexus_core_system
 
 ---
 
-# 🧠 Primeiro Acesso (Boot Sequence)
+# 🧠 First Access (Boot Sequence)
 
-Ao executar pela primeira vez, o sistema:
+When running for the first time, the system:
 
-- Verifica integridade da memória  
-- Cria a estrutura de diretórios:
+- Displays a dramatic boot sequence with integrity checks  
+- Creates the complete directory structure:
 
 ```
-├── critical/           # Dados protegidos (criptografados em repouso)
-│   ├── docs/           # Documentos (.pdf, .txt, .md...)
-│   ├── assets/         # Imagens (.jpg, .png, .gif...)
-│   ├── data/           # Planilhas (.csv, .xlsx, .json...)
-│   └── misc/           # Outros formatos
-├── incoming/           # Depósito temporário (ponto de entrada)
-├── public/             # Arquivos não sensíveis
-├── .backup/            # Backups criptografados
-└── config/             # Autenticação e logs
+├── critical/           # Protected data (encrypted at rest)
+│   ├── docs/           # Documents (.pdf, .txt, .md...)
+│   ├── assets/         # Images (.jpg, .png, .gif...)
+│   ├── data/           # Spreadsheets (.csv, .xlsx, .json...)
+│   ├── misc/           # Other formats
+│   └── library/        # ZIP containers (games/large projects)
+├── incoming/           # Temporary deposit (entry point)
+├── public/             # Non-sensitive files
+├── .backup/            # Encrypted backups
+├── .session/           # Temporary workspace (cleaned on exit)
+└── config/             # Authentication, logs, and settings
 ```
 
-- Solicita cadastro (usuário + senha mínima de 6 caracteres)  
-- Gera `config/salt.bin` (salt único da instalação)
+- Displays dramatic Terms of Use (requires typing `"YES"`)  
+- Requests registration (username + minimum 6-character password)  
+- Generates `config/auth.dat` with PBKDF2 hash + salt  
+- Creates `config/recovery_salt.dat` for emergency recovery  
 
 ---
 
-# 🕹️ Comandos do Terminal
+# 🕹️ Terminal Commands
 
-Após login:
+After login:
 
 ```
-STATUS: ONLINE   | ASSETS PROTEGIDOS: 42   | BACKUPS: 3
+STATUS: ONLINE   | PROTECTED ASSETS: 42   | BACKUPS: 3
 ════════════════════════════════════════════
-COMANDOS:
-  critical   → Abrir compartimento protegido
-  public     → Arquivos públicos
-  process    → Organizar + criptografar incoming/
-  backup     → Backup de emergência
-  lock       → Lockdown manual
-  verify     → Verificar chave
-  logs       → Registro do sistema
-  info       → Sobre o sistema
-  exit       → Sair
+COMMANDS:
+  critical   → Open protected compartment
+  public     → Public files
+  process    → Organize + Encrypt incoming/
+  backup     → Emergency backup
+  lock       → Manual lockdown
+  verify     → Verify key
+  logs       → System logs
+  info       → About the system
+  exit       → Quit
 ════════════════════════════════════════════
 >>
 ```
 
 ---
 
-## 📖 Detalhamento dos Comandos
+# 📖 Command Details
 
-### 🔐 `critical` / `public`
-Lista arquivos descriptografados e permite visualização.
+## 🔐 critical / public
 
-### 📥 `process`
-Move arquivos de `incoming/` para `critical/` e criptografa automaticamente.
+Interactive compartment navigation:
 
-### 📦 `backup`
-Gera ZIP de `critical/` e criptografa em `.backup/`.
-
-### 🛡️ `lock`
-Lockdown imediato (confirmação obrigatória digitando `LOCKDOWN`).
-
-### 🔎 `verify`
-Testa se a chave atual consegue descriptografar um `.nc`.
-
-### 📊 `logs`
-Mostra as últimas 20 linhas do log do sistema.
+- Lists folders and `.nc` files with decrypted names  
+- Numeric selection to open files/folders  
+- ZIP files are extracted to a temporary workspace and re-encrypted afterward  
 
 ---
 
-# 🔐 Arquitetura de Segurança (Deep Dive)
+## 📥 process
 
-## 1️⃣ Derivação de Chave — PBKDF2-HMAC-SHA256
+Smart processing of the `incoming/` directory:
 
-- Senha + salt único  
-- 200.000 iterações  
-- Gera chave de 32 bytes  
+- Files: moved to subfolders according to extension  
+- Folders: compressed to ZIP and moved to `library/` as containers  
+- Automatic encryption after organization  
 
-Arquivo de salt:
+---
+
+## 📦 backup
+
+Complete backup generation:
+
+- Creates a ZIP of `critical/`, `public/`, and configuration files  
+- Encrypts the resulting ZIP  
+- Saves it in `.backup/` with a timestamp  
+
+---
+
+## 🛡️ lock
+
+Immediate lockdown:
+
+- Mandatory confirmation by typing `LOCKDOWN`  
+- Encrypts all new files  
+- Displays completion message  
+
+---
+
+## 🔎 verify
+
+Tests current key validity:
+
+- Attempts to decrypt names of existing `.nc` files  
+- Confirms whether the key works  
+
+---
+
+## 📊 logs
+
+- Displays the last 20 lines of the system log  
+- Automatic log rotation enabled  
+
+---
+
+## ℹ️ info
+
+- Displays version information and copyright  
+
+---
+
+# 🔐 Security Architecture (Deep Dive)
+
+## 1️⃣ Key Derivation — PBKDF2-HMAC-SHA256
+
+- Password + installation-unique salt  
+- **600,000 iterations**  
+- Generates a 32-byte key for Fernet  
+
+Salt location:
 
 ```
-config/salt.bin
+config/recovery_salt.dat
 ```
 
 ---
 
-## 2️⃣ Criptografia Simétrica — Fernet
+## 2️⃣ Symmetric Encryption — Fernet
 
-- AES-128 (CBC + PKCS7 padding + HMAC)  
-- Conteúdo e nome do arquivo criptografados separadamente  
-- Nome original → criptografado → base64 → `.nc`
-
----
-
-## 3️⃣ Armazenamento de Credenciais
-
-- Hash PBKDF2 + salt  
-- Armazenado em `config/auth.dat` (pickle)  
-- Nenhuma senha em texto puro  
+- AES-128 in CBC mode with PKCS7 padding  
+- HMAC for authentication and integrity  
+- Content and filenames encrypted separately  
+- Original names → encrypted → base64 → `.nc` extension  
 
 ---
 
-## 4️⃣ Lockdown Automático
+## 3️⃣ Progressive Lockout System
+
+| Attempts | Severity | Block Time |
+|----------|----------|------------|
+| 3        | Level 1  | 5 minutes  |
+| 4        | Level 2  | 10 minutes |
+| 5        | Level 3  | 15 minutes |
+| 6        | Level 4  | 20 minutes |
+| 7+       | Level 5  | 25 minutes |
+
+- Personalized psychological messages per level  
+- Detailed lockout logs stored in `config/.lockout_events`  
+
+---
+
+## 4️⃣ Credential Storage with Integrity
+
+```json
+{
+    "version": "1.9.9",
+    "username": "operator",
+    "salt_b64": "...",
+    "password_hash_b64": "...",
+    "integrity": "sha256-hash"
+}
+```
+
+- Integrity hash detects file tampering  
+- UNIX `0600` permissions on all sensitive files  
+
+---
+
+## 5️⃣ RAM Password Wipe
 
 ```python
-SESSION_TIMEOUT = 300  # segundos
+pwd_bytes = bytearray(master_password.encode('utf-8'))
+ctypes.memset(..., 0, len(pwd_bytes))
 ```
 
-- `signal.SIGINT` + `atexit` garantem criptografia mesmo com CTRL+C  
+- Secure memory cleanup after password usage  
+- Silent fallback if `ctypes` is unavailable  
 
 ---
 
-# ⚠️ Limitações Conhecidas (Ou Features?)
+## 6️⃣ Automatic Lockdown
 
-- 📏 **Nomes longos:** criptografia em base64 pode exceder limites do sistema.  
-- 🧠 **Memória volátil:** strings de senha podem permanecer na RAM (limitação do Python).  
-- ❌ **Sem recuperação de senha:** perdeu a senha? Perdeu os assets. A Company não negocia.
+```
+SESSION_TIMEOUT = 300 seconds (5 minutes)
+```
+
+- `signal.SIGINT` + `atexit` ensure encryption even on `CTRL+C`  
+- Automatic cleanup of `.session/` directory on exit  
 
 ---
 
-# 🛠️ Personalização
+# 🎮 Container System
 
-Arquivo:
+Large folders (games, projects) are automatically:
 
-```
-config/settings.json
-```
+- Compressed to ZIP during `process`  
+- Moved to `critical/library/`  
+- Encrypted as `.zip.nc`  
 
-Exemplo:
+When opened via the browser:
+
+1. Extracted to `.session/workspace_name/`  
+2. Re-compressed and re-encrypted after use  
+3. Changes preserved in the original container  
+
+---
+
+# ⚠️ Known Limitations (Or Features?)
+
+- 📏 Long names: base64 encryption may exceed filesystem limits  
+- 🧠 Volatile memory: Python strings may leave RAM copies (mitigated with wipe)  
+- ❌ No password recovery — lost password means lost assets  
+- 💾 Files >2GB are ignored for memory safety (use ZIP containers instead)  
+
+---
+
+# 🛠️ Customization
+
+## Settings
+
+File: `config/settings.json`
 
 ```json
 {
@@ -215,45 +319,100 @@ Exemplo:
 }
 ```
 
-Estrutura preparada para múltiplos temas futuros.
-
-### 📢 MOTD (Message of the Day)
-
-Edite a variável `MOTD_LIST` no código para adicionar novas mensagens corporativas.
+Structure prepared for multiple future themes.
 
 ---
 
-# 🧪 Testado em
+## System Messages
+
+Edit `MOTD_LIST` in `core/config.py`:
+
+```python
+MOTD_LIST = [
+    "Your custom message here.",
+    "Another corporate message."
+]
+```
+
+---
+
+## Colors
+
+Adjust ANSI variables in `core/config.py`:
+
+```
+GREEN, DIM_GREEN, DANGER, etc.
+```
+
+---
+
+# 📊 Log System
+
+- Automatic rotation: 5 files of 5MB each  
+- `0600` permissions on all logs  
+
+Registered events:
+
+- Login (success/failure)  
+- Lockdown (manual/automatic)  
+- Backups  
+- Encryption errors  
+- Lockout events  
+
+---
+
+# 🧪 Tested On
 
 - Windows 10/11 (CMD, PowerShell, Terminal)  
-- Ubuntu 22.04  
-- Fedora  
-- macOS Monterey+  
+- Ubuntu 20.04 / 22.04  
+- Fedora 38 / 39  
+- macOS Monterey+ (Intel and Apple Silicon)  
+- Termux (Android)  
 
 ---
 
-# 📜 Licença
+# 🔄 File Lifecycle
 
-MIT © 2026 Nexus Core Company (Fictícia) / Galiard  
-
-Este projeto é uma obra de ficção interativa.  
-Qualquer semelhança com sistemas corporativos reais é mera coincidência.  
-
-Ou não.
-
----
-
-# 🤝 Contribua
-
-Pull requests e issues são bem-vindos.
-
-Sugestões para:
-
-- Novos comandos  
-- Temas visuais  
-- Melhorias de segurança  
-- Expansão da imersão narrativa  
+```
+incoming/ → process → critical/ (encrypted) → backup/.zip.nc
+                     ↓
+              Access via browser
+                     ↓
+              .session/ (decrypted)
+                     ↓
+              Re-encrypted on close
+```
 
 ---
 
-## ⚠️ This tool is intended for personal and educational use. Not recommended for high-risk or enterprise environments.
+# 📜 License
+
+MIT © 2026 Nexus Core Company (Fictional) / Galiard  
+
+This project is an interactive work of fiction.  
+Any resemblance to real corporate systems is purely coincidental.
+
+Or is it.
+
+---
+
+# 🤝 Contribute
+
+Pull requests and issues are welcome.
+
+Suggestions for:
+
+- New commands  
+- Visual themes  
+- Security improvements  
+- Narrative immersion expansion  
+- Support for additional file formats  
+
+---
+
+# ⚠️ Legal Notice
+
+This tool is intended for personal and educational use.  
+Not recommended for high-risk or enterprise environments.
+
+The "Nexus Core Company" is a fictional entity created for immersive experience.
